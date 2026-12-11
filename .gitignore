@@ -43,3 +43,10 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# large local copies of the catalogue (the app ships assets/data/catalog_v1.db.gz)
+tools/*.db
+tools/*.bak
+store/privacy/
+store/drugs_compact.json
+store/shots/
