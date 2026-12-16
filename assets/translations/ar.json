@@ -319,5 +319,11 @@
   "You're up to date": "أنت على أحدث إصدار",
   "Couldn't reach the update server. Try again later.": "تعذّر الوصول إلى خادم التحديث. حاول لاحقًا.",
   "Auto-download catalogue updates": "تنزيل تحديثات البيانات تلقائيًا",
-  "Get new prices and drugs in the background. Off by default": "احصل على الأسعار والأدوية الجديدة في الخلفية. متوقف افتراضيًا"
+  "Get new prices and drugs in the background. Off by default": "احصل على الأسعار والأدوية الجديدة في الخلفية. متوقف افتراضيًا",
+  "Same ingredient": "نفس المادة الفعّالة",
+  "Same category": "نفس الفئة",
+  "Same active ingredient and dosage form.": "نفس المادة الفعّالة ونفس الشكل الدوائي.",
+  "Includes other ingredients and forms. Ask your pharmacist first.": "تشمل مواد وأشكالًا أخرى. اسأل الصيدلي أولًا.",
+  "Are you sure? Press back again to exit": "متأكد؟ اضغط رجوع مرة أخرى للخروج",
+  "Choose a drug and we'll list cheaper alternatives, cheapest first.": "اختر دواءً لنعرض لك البدائل الأرخص أولًا."
 }

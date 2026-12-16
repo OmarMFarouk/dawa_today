@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/util/haptics.dart';
 
 /// Single place for transient messages (replaces ad-hoc toasts/snackbars).
-void showNotice(
+ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showNotice(
   BuildContext context,
   String text, {
   bool isError = false,
@@ -11,9 +11,9 @@ void showNotice(
   VoidCallback? onAction,
 }) {
   final m = ScaffoldMessenger.of(context);
-  m
-    ..hideCurrentSnackBar()
-    ..showSnackBar(
+  m.hideCurrentSnackBar();
+  if (isError) Haptics.confirm();
+  return m.showSnackBar(
       SnackBar(
         content: Row(
           children: [
@@ -35,6 +35,5 @@ void showNotice(
             : SnackBarAction(label: actionLabel, onPressed: onAction ?? () {}),
         duration: const Duration(seconds: 3),
       ),
-    );
-  if (isError) Haptics.confirm();
+  );
 }

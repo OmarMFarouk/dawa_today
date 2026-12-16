@@ -39,6 +39,14 @@ class DrugRepository {
     () => _catalog.byCategory(category),
   );
 
+  /// Drugs that can plausibly stand in: same ingredient, same form. Offline
+  /// and instant. Empty when either is unknown, rather than guessing.
+  Future<List<Product>> sameIngredient(Product p) async {
+    final active = p.active?.trim() ?? '', form = p.form?.trim() ?? '';
+    if (active.isEmpty || form.isEmpty) return const [];
+    return _catalog.sameIngredient(active, form);
+  }
+
   /// Re-fetches one drug (by id) so saved prices stay current.
   Future<Product?> refresh(int id) async {
     final list = await _api.search('$id');

@@ -1,9 +1,11 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../shared/widgets/app_nav_bar.dart';
+import '../shared/widgets/app_notice.dart';
 
 import '../features/home/home_screen.dart';
 import '../features/library/library_cubit.dart';
@@ -22,6 +24,22 @@ class AppShell extends StatefulWidget {
 class _AppShellState extends State<AppShell> {
   int _tab = 0;
 
+  /// True only while the "press back again" message is on screen.
+  bool _exitArmed = false;
+
+  void _onBack() {
+    if (_tab != 0) return setState(() => _tab = 0);
+    if (_exitArmed) {
+      SystemNavigator.pop();
+      return;
+    }
+    _exitArmed = true;
+    showNotice(
+      context,
+      'Are you sure? Press back again to exit'.tr(),
+    ).closed.then((_) => _exitArmed = false);
+  }
+
   void _go(int i) {
     if (i != _tab) Haptics.tap();
     setState(() => _tab = i);
@@ -33,9 +51,9 @@ class _AppShellState extends State<AppShell> {
       (c) => c.state.favorites.length,
     );
     return PopScope(
-      canPop: _tab == 0,
+      canPop: false,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) setState(() => _tab = 0);
+        if (!didPop) _onBack();
       },
       child: Scaffold(
         body: IndexedStack(

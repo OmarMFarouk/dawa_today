@@ -19,7 +19,6 @@ import '../../shared/widgets/search_field.dart';
 import '../details/details_screen.dart';
 import '../library/library_cubit.dart';
 import '../scan/barcode_screen.dart';
-import '../viewer/image_viewer.dart';
 import 'filter_sheet.dart';
 import 'search_cubit.dart';
 import 'search_history.dart';
@@ -273,10 +272,6 @@ class _SearchViewState extends State<_SearchView> {
                     heroScope: 'search',
                     highlight: s.query,
                     onTap: () => _open(p),
-                    onImageTap: () => openImageViewer(context, [
-                      for (final e in list)
-                        ViewerItem.product(e, heroTag: 'search-${e.id}'),
-                    ], index: i),
                   );
                 },
               ),

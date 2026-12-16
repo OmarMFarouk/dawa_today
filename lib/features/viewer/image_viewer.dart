@@ -6,14 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../core/theme/app_colors.dart';
 import '../../core/util/formatters.dart';
 import '../../core/util/haptics.dart';
 import '../../data/models/product.dart';
 import '../../shared/widgets/app_notice.dart';
 import '../../shared/widgets/drug_glyph.dart';
 import '../../shared/widgets/favorite_button.dart';
-import '../details/details_screen.dart';
 
 /// One page of the viewer: a network image, a local file, or a drug photo.
 class ViewerItem {
@@ -114,16 +112,6 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
     }
   }
 
-  void _openDetails(Product p) {
-    Navigator.of(context)
-      ..pop()
-      ..push(
-        MaterialPageRoute<void>(
-          builder: (_) => DetailsScreen(product: p, heroTag: 'viewer'),
-        ),
-      );
-  }
-
   @override
   void dispose() {
     _pages.dispose();
@@ -202,10 +190,7 @@ class _ImageViewerPageState extends State<ImageViewerPage> {
                     ),
                     const Spacer(),
                     _Caption(
-                      item: _item,
-                      onDetails: _item.product == null
-                          ? null
-                          : () => _openDetails(_item.product!),
+                      item: _item
                     ),
                   ],
                 ),
@@ -395,9 +380,8 @@ class _TopBar extends StatelessWidget {
 }
 
 class _Caption extends StatelessWidget {
-  const _Caption({required this.item, this.onDetails});
+  const _Caption({required this.item});
   final ViewerItem item;
-  final VoidCallback? onDetails;
 
   @override
   Widget build(BuildContext context) {
@@ -447,20 +431,6 @@ class _Caption extends StatelessWidget {
             FavoriteButton(item.product!, size: 24, filledBackground: true),
             const SizedBox(width: 4),
           ],
-          if (onDetails != null)
-            FilledButton(
-              onPressed: onDetails,
-              style: FilledButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: Text(
-                'Details'.tr(),
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
         ],
       ),
     );

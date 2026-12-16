@@ -117,6 +117,23 @@ class Catalog {
     );
   }
 
+  /// Every drug with exactly this active ingredient and dosage form.
+  Future<List<Product>> sameIngredient(String active, String form) async {
+    final found = _decode(
+      await _db.query(
+        'catalog',
+        columns: ['data'],
+        where: 'lower(trim(active)) = ?',
+        whereArgs: [active.trim().toLowerCase()],
+      ),
+    );
+    final f = form.trim().toLowerCase();
+    return [
+      for (final p in found)
+        if (p.form?.trim().toLowerCase() == f) p,
+    ];
+  }
+
   List<Product> _decode(List<Map<String, Object?>> rows) => [
     for (final r in rows)
       Product.fromMap(jsonDecode(r['data'] as String) as Map<String, dynamic>),

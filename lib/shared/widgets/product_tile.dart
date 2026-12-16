@@ -90,7 +90,6 @@ class ProductTile extends StatelessWidget {
     super.key,
     required this.product,
     required this.onTap,
-    this.onImageTap,
     this.trailing,
     this.badge,
     this.showFavorite = true,
@@ -100,7 +99,6 @@ class ProductTile extends StatelessWidget {
 
   final Product product;
   final VoidCallback onTap;
-  final VoidCallback? onImageTap;
   final Widget? trailing;
 
   /// Small extra pill shown next to the shortage badge (e.g. savings).
@@ -132,15 +130,13 @@ class ProductTile extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            GestureDetector(
-              onTap: onImageTap,
-              child: heroScope == null
-                  ? ProductImage(product, size: 68)
-                  : Hero(
-                      tag: '$heroScope-${product.id}',
-                      child: ProductImage(product, size: 68),
-                    ),
-            ),
+            if (heroScope == null)
+              ProductImage(product, size: 68)
+            else
+              Hero(
+                tag: '$heroScope-${product.id}',
+                child: ProductImage(product, size: 68),
+              ),
             const SizedBox(width: Sp.md),
             Expanded(
               child: Column(
@@ -150,7 +146,7 @@ class ProductTile extends StatelessWidget {
                   if (product.arabicName != null)
                     Text(
                       product.arabicName!,
-                      maxLines: 1,
+                      maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: 12.5,

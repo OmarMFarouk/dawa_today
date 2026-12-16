@@ -607,9 +607,6 @@ class _ResultTile extends StatelessWidget {
         context,
         DetailsScreen.route(product, heroTag: 'scan'),
       ),
-      onImageTap: () => openImageViewer(context, [
-        ViewerItem.product(product, heroTag: 'scan-${product.id}'),
-      ]),
       trailing: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

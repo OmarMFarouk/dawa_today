@@ -18,7 +18,6 @@ import '../details/details_screen.dart';
 import '../library/library_cubit.dart';
 import '../search/search_screen.dart';
 import '../share/share_sheet.dart';
-import '../viewer/image_viewer.dart';
 
 class SavedScreen extends StatefulWidget {
   const SavedScreen({super.key});
@@ -295,9 +294,6 @@ class _SavedItem extends StatelessWidget {
           context,
           DetailsScreen.route(product, heroTag: 'saved'),
         ),
-        onImageTap: () => openImageViewer(context, [
-          for (final e in all) ViewerItem.product(e, heroTag: 'saved-${e.id}'),
-        ], index: index),
       ),
     );
   }

@@ -319,5 +319,11 @@
   "You're up to date": "You're up to date",
   "Couldn't reach the update server. Try again later.": "Couldn't reach the update server. Try again later.",
   "Auto-download catalogue updates": "Auto-download catalogue updates",
-  "Get new prices and drugs in the background. Off by default": "Get new prices and drugs in the background. Off by default"
+  "Get new prices and drugs in the background. Off by default": "Get new prices and drugs in the background. Off by default",
+  "Same ingredient": "Same ingredient",
+  "Same category": "Same category",
+  "Same active ingredient and dosage form.": "Same active ingredient and dosage form.",
+  "Includes other ingredients and forms. Ask your pharmacist first.": "Includes other ingredients and forms. Ask your pharmacist first.",
+  "Are you sure? Press back again to exit": "Are you sure? Press back again to exit",
+  "Choose a drug and we'll list cheaper alternatives, cheapest first.": "Choose a drug and we'll list cheaper alternatives, cheapest first."
 }

@@ -15,6 +15,7 @@ import '../../shared/widgets/empty_state.dart';
 import '../../shared/widgets/offline_banner.dart';
 import '../../shared/widgets/pill.dart';
 import '../../shared/widgets/product_tile.dart';
+import '../details/alt_mode_switch.dart';
 import '../details/details_cubit.dart';
 import '../details/details_screen.dart';
 import 'drug_picker.dart';
@@ -44,7 +45,7 @@ class _SavingsScreenState extends State<SavingsScreen> {
               kind: IllustrationKind.saved,
               title: 'Spend less on the same need'.tr(),
               message:
-                  "Choose a drug and we'll list alternatives in its category, cheapest first."
+                  "Choose a drug and we'll list cheaper alternatives, cheapest first."
                       .tr(),
               actionLabel: 'Choose a drug'.tr(),
               onAction: _choose,
@@ -126,6 +127,8 @@ class _Result extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(height: Sp.lg),
+                  const AltModeSwitch(),
                   const SizedBox(height: Sp.lg),
                   if (best != null)
                     Container(

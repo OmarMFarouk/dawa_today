@@ -21,6 +21,7 @@ import '../library/library_cubit.dart';
 import '../share/share_sheet.dart';
 import '../tools/compare_screen.dart';
 import '../viewer/image_viewer.dart';
+import 'alt_mode_switch.dart';
 import 'details_cubit.dart';
 
 class DetailsScreen extends StatelessWidget {
@@ -255,7 +256,7 @@ class _Header extends StatelessWidget {
                 ),
               if (p.category?.isNotEmpty == true)
                 Pill(
-                  titleCase(p.category!),
+                  titleCase(p.category!.replaceAll('.', ' · ')),
                   color: pal.textSecondary,
                   background: pal.surfaceAlt,
                 ),
@@ -891,6 +892,10 @@ class _Alternatives extends StatelessWidget {
               ],
             ),
           ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(Sp.lg, 0, Sp.lg, Sp.md),
+            child: AltModeSwitch(),
+          ),
           BlocBuilder<DetailsCubit, DetailsState>(
             builder: (context, s) {
               if (s.loading && s.alternatives.isEmpty) {
@@ -933,18 +938,12 @@ class _Alternatives extends StatelessWidget {
                       ),
                       child: ProductTile(
                         product: a.product,
-                        heroScope: 'alt',
                         highlight: null,
-                        onTap: () => Navigator.push(
+                        // Replace, don't stack: Back returns to where you came from.
+                        onTap: () => Navigator.pushReplacement(
                           context,
-                          DetailsScreen.route(a.product, heroTag: 'alt'),
+                          DetailsScreen.route(a.product),
                         ),
-                        onImageTap: () => openImageViewer(context, [
-                          ViewerItem.product(
-                            a.product,
-                            heroTag: 'alt-${a.product.id}',
-                          ),
-                        ]),
                         badge: a.savings > 0.5 ? _Saving(a.savings) : null,
                       ),
                     ),

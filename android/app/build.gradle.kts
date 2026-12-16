@@ -53,7 +53,8 @@ android {
             isShrinkResources = true
             ndk {
                 debugSymbolLevel = "SYMBOL_TABLE"
-                abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+                // Gradle rejects abiFilters together with --split-per-abi.
+                if (!project.hasProperty("split-per-abi")) abiFilters += listOf("arm64-v8a", "armeabi-v7a")
             }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
